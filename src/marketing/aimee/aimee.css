@@ -1,0 +1,577 @@
+/* =========================================================================
+   AIMEE BRAND TOKENS
+
+   Aimee's officially listed website (hireaimee.com) is a GoDaddy Website
+   Builder placeholder: "Launching Soon" over stock photography, a generic
+   serif, a contact form. It carries none of their identity. So the brand was
+   read from the surfaces that DO carry it, on 2026-08-11:
+
+     - linkedin.com/company/aimeebusiness  (logo tile, profile cover, feed
+       creatives: "Meet Alex.", the flat Hebrew card)
+     - Shahar Marienberg's profile banner  (the coral "Aimee" wordmark)
+
+   Every hex below was SAMPLED from the actual image files pulled off
+   media.licdn.com and read with sharp, not eyedropped off a screenshot.
+
+   CONTRAST NOTE. White on --aimee-blue is 10.84:1 and coral on blue is
+   4.18:1, which is fine for the large display type, and is exactly how Aimee
+   uses it. But coral on white is 2.59:1 and FAILS AA. So the coral token is
+   split: --aimee-coral is decorative and large-display only, and
+   --aimee-coral-ink (4.99:1 on white) carries any coral text on a light
+   surface. Do not swap one for the other.
+   ========================================================================= */
+
+.aimee-root {
+  /* --- sampled brand --- */
+  --aimee-blue: #08319d; /* flat brand card, uniform across the canvas */
+  --aimee-blue-bright: #3e73f7; /* logo tile, bright corner */
+  --aimee-blue-deep: #0a309d; /* logo tile, deep corner */
+  --aimee-coral: #e88858; /* headline accent + the "A" mark */
+  --aimee-coral-ink: #b5522a; /* AA-safe coral for text on light */
+  --aimee-sky: #6ea6c7; /* profile cover, cool end */
+  --aimee-sand: #c38e5c; /* profile cover, warm end */
+  --aimee-mauve: #57557a; /* mesh-gradient midpoint */
+
+  /* --- derived surfaces --- */
+  --aimee-abyss: #061f63; /* deepest blue, footer */
+  --aimee-bg: #ffffff;
+  --aimee-surface: #f4f6fc;
+  --aimee-border: #dde3f3;
+  --aimee-ink: #0b1a3d;
+  --aimee-ink-soft: #48557a;
+  --aimee-on-blue: #ffffff;
+  --aimee-on-blue-soft: #c2cff0;
+  --aimee-hairline: rgba(255, 255, 255, 0.22);
+
+  /* focus ring colour, consumed by marketing-base.css */
+  --aimee-accent: var(--aimee-blue-deep);
+
+  --aimee-radius: 16px;
+  --aimee-maxw: 71rem;
+
+  background: var(--aimee-bg);
+  color: var(--aimee-ink);
+  font-family: var(--aimee-font), ui-sans-serif, system-ui, -apple-system,
+    sans-serif;
+  font-size: 17px;
+  line-height: 1.6;
+  min-block-size: 100svh;
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+}
+
+.aimee-wrap {
+  width: 100%;
+  max-width: var(--aimee-maxw);
+  margin-inline: auto;
+  padding-inline: clamp(1.25rem, 4vw, 3rem);
+}
+
+/* =========================================================================
+   THE SURFACES
+
+   Aimee's creatives are blue-dominant with a grainy blue -> mauve -> sand
+   mesh. The page alternates: gradient hero, deep-blue proof bands, light
+   reading bands.
+   ========================================================================= */
+
+.aimee-band {
+  position: relative;
+  isolation: isolate;
+}
+
+.aimee-band-blue {
+  background: var(--aimee-blue);
+  color: var(--aimee-on-blue);
+  --aimee-accent: var(--aimee-coral);
+}
+
+.aimee-band-light {
+  background: var(--aimee-bg);
+  color: var(--aimee-ink);
+}
+
+.aimee-band-tint {
+  background: var(--aimee-surface);
+  color: var(--aimee-ink);
+}
+
+/* Their signature surface: a mesh gradient, blue at the lower left, mauve
+   through the middle, warm sand at the upper right. */
+.aimee-mesh {
+  background:
+    radial-gradient(
+      118% 92% at 88% 6%,
+      rgba(195, 142, 92, 0.95) 0%,
+      rgba(195, 142, 92, 0) 56%
+    ),
+    radial-gradient(
+      86% 68% at 68% 30%,
+      rgba(157, 124, 105, 0.8) 0%,
+      rgba(157, 124, 105, 0) 62%
+    ),
+    radial-gradient(
+      104% 86% at 14% 88%,
+      rgba(62, 115, 247, 0.85) 0%,
+      rgba(62, 115, 247, 0) 58%
+    ),
+    linear-gradient(
+      152deg,
+      var(--aimee-mauve) 0%,
+      var(--aimee-blue) 54%,
+      var(--aimee-blue-deep) 100%
+    );
+  color: var(--aimee-on-blue);
+  --aimee-accent: var(--aimee-coral);
+}
+
+/* Real film grain, the way their cards are finished. Sits above the gradient
+   and below the content. */
+.aimee-grain::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0.3;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* =========================================================================
+   TYPE
+
+   Every Aimee line ends in a full stop, and the stop is set in the accent.
+   That is their most repeatable device, so it is a token here.
+   ========================================================================= */
+
+/* Aimee sets display type light and wide, not tight and heavy. Matching that
+   is most of what makes the page read as theirs. */
+.aimee-display {
+  font-family: var(--aimee-display), var(--aimee-font), ui-sans-serif,
+    system-ui, sans-serif;
+  font-weight: 500;
+  letter-spacing: -0.012em;
+  line-height: 1.08;
+}
+
+/* The coral period. */
+.aimee-dot {
+  color: var(--aimee-coral);
+}
+.aimee-band-light .aimee-dot,
+.aimee-band-tint .aimee-dot {
+  color: var(--aimee-coral-ink);
+}
+
+.aimee-eyebrow {
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  margin-bottom: 0.9rem;
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  color: var(--aimee-coral-ink);
+}
+.aimee-band-blue .aimee-eyebrow,
+.aimee-mesh .aimee-eyebrow {
+  color: var(--aimee-coral);
+}
+
+.aimee-h2 {
+  font-size: clamp(1.75rem, 4.4vw, 2.75rem);
+  font-weight: 600;
+  margin-bottom: 0.9rem;
+}
+
+.aimee-lead {
+  max-width: 58ch;
+  color: var(--aimee-ink-soft);
+  font-size: 1.03rem;
+}
+.aimee-band-blue .aimee-lead,
+.aimee-mesh .aimee-lead {
+  color: var(--aimee-on-blue-soft);
+}
+
+.aimee-section {
+  padding-block: clamp(3.25rem, 8vw, 5.75rem);
+}
+
+/* =========================================================================
+   NAV
+   ========================================================================= */
+
+.aimee-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-block: 1.1rem;
+}
+
+.aimee-wordmark {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-family: var(--aimee-display), sans-serif;
+  font-weight: 600;
+  font-size: 1.06rem;
+  letter-spacing: -0.02em;
+}
+.aimee-wordmark b {
+  font-weight: 700;
+}
+
+/* =========================================================================
+   BUTTONS
+   ========================================================================= */
+
+.aimee-btn,
+.aimee-btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.72rem 1.25rem;
+  border-radius: 999px;
+  font-weight: 600;
+  font-size: 0.95rem;
+  text-decoration: none;
+  border: 1.5px solid transparent;
+  transition:
+    transform 0.16s ease,
+    background-color 0.16s ease,
+    border-color 0.16s ease;
+}
+
+.aimee-btn {
+  background: var(--aimee-coral);
+  color: #24160e;
+  border-color: var(--aimee-coral);
+}
+.aimee-btn:hover {
+  transform: translateY(-2px);
+}
+
+.aimee-btn-ghost {
+  background: transparent;
+  color: currentColor;
+  border-color: var(--aimee-border);
+}
+.aimee-band-blue .aimee-btn-ghost,
+.aimee-mesh .aimee-btn-ghost {
+  border-color: var(--aimee-hairline);
+}
+.aimee-btn-ghost:hover {
+  transform: translateY(-2px);
+  border-color: currentColor;
+}
+
+.aimee-cta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.7rem;
+  margin-top: 1.9rem;
+}
+
+/* =========================================================================
+   HERO
+   ========================================================================= */
+
+.aimee-hero {
+  display: grid;
+  gap: clamp(2rem, 5vw, 3.25rem);
+  align-items: center;
+  padding-block: clamp(2.75rem, 7vw, 4.75rem) clamp(3.25rem, 8vw, 5.5rem);
+}
+@media (min-width: 900px) {
+  .aimee-hero {
+    grid-template-columns: 1.02fr 0.98fr;
+  }
+}
+
+.aimee-hero h1 {
+  font-size: clamp(2.3rem, 6.2vw, 4rem);
+  max-width: 15ch;
+}
+
+.aimee-hero-sub {
+  margin-top: 1.25rem;
+  max-width: 46ch;
+  color: var(--aimee-on-blue-soft);
+  font-size: 1.06rem;
+}
+
+/* =========================================================================
+   WORK, the proof band. Cards on deep blue, the way their flat card reads.
+   ========================================================================= */
+
+.aimee-work {
+  display: grid;
+  gap: 1rem;
+  margin-top: 2.25rem;
+  grid-template-columns: repeat(auto-fit, minmax(14.5rem, 1fr));
+}
+
+.aimee-work-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+  padding: 1.5rem 1.4rem 1.35rem;
+  border: 1px solid var(--aimee-hairline);
+  border-radius: var(--aimee-radius);
+  background: rgba(255, 255, 255, 0.05);
+  text-decoration: none;
+  color: inherit;
+  transition:
+    transform 0.18s ease,
+    background-color 0.18s ease,
+    border-color 0.18s ease;
+}
+.aimee-work-card:hover {
+  transform: translateY(-3px);
+  background: rgba(255, 255, 255, 0.09);
+  border-color: var(--aimee-coral);
+}
+
+.aimee-work-card h3 {
+  font-family: var(--aimee-display), sans-serif;
+  font-size: 1.2rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.aimee-work-card p {
+  color: var(--aimee-on-blue-soft);
+  font-size: 0.94rem;
+}
+
+.aimee-work-meta {
+  margin-top: auto;
+  padding-top: 0.65rem;
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--aimee-coral);
+}
+
+/* =========================================================================
+   CARD GRID (focus areas)
+   ========================================================================= */
+
+.aimee-grid {
+  display: grid;
+  gap: 1rem;
+  margin-top: 2.25rem;
+  grid-template-columns: repeat(auto-fit, minmax(15.5rem, 1fr));
+}
+
+.aimee-card {
+  background: var(--aimee-bg);
+  border: 1px solid var(--aimee-border);
+  border-radius: var(--aimee-radius);
+  padding: 1.5rem 1.4rem;
+}
+.aimee-card h3 {
+  font-family: var(--aimee-display), sans-serif;
+  font-size: 1.08rem;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  margin-bottom: 0.5rem;
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
+}
+.aimee-card p {
+  color: var(--aimee-ink-soft);
+  font-size: 0.95rem;
+}
+
+/* =========================================================================
+   TRACK RECORD
+   ========================================================================= */
+
+.aimee-record {
+  display: grid;
+  gap: 2rem;
+  margin-top: 2.25rem;
+}
+@media (min-width: 820px) {
+  .aimee-record {
+    grid-template-columns: 1.25fr 0.75fr;
+  }
+}
+
+.aimee-role {
+  display: grid;
+  gap: 0.2rem;
+  padding-block: 1.05rem;
+  border-top: 1px solid var(--aimee-border);
+}
+.aimee-role:first-child {
+  border-top: 0;
+  padding-top: 0;
+}
+.aimee-role-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+.aimee-role-head strong {
+  font-family: var(--aimee-display), sans-serif;
+  font-weight: 700;
+  font-size: 1.03rem;
+  letter-spacing: -0.015em;
+}
+.aimee-role-when {
+  font-size: 0.85rem;
+  color: var(--aimee-ink-soft);
+  font-variant-numeric: tabular-nums;
+}
+.aimee-role p {
+  color: var(--aimee-ink-soft);
+  font-size: 0.95rem;
+}
+
+.aimee-stack {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-top: 0.9rem;
+}
+.aimee-chip {
+  border: 1px solid var(--aimee-border);
+  border-radius: 999px;
+  padding: 0.3rem 0.7rem;
+  font-size: 0.82rem;
+  color: var(--aimee-ink-soft);
+  background: var(--aimee-bg);
+}
+
+/* =========================================================================
+   CLOSE + FOOTER
+   ========================================================================= */
+
+.aimee-close {
+  text-align: center;
+  padding-block: clamp(3.5rem, 9vw, 6rem);
+}
+.aimee-close h2 {
+  font-size: clamp(2rem, 5.4vw, 3.25rem);
+  margin-inline: auto;
+  max-width: 18ch;
+}
+.aimee-close .aimee-lead {
+  margin-inline: auto;
+  margin-top: 1.1rem;
+  text-align: center;
+}
+.aimee-close .aimee-cta-row {
+  justify-content: center;
+}
+
+.aimee-foot {
+  background: var(--aimee-abyss);
+  color: var(--aimee-on-blue-soft);
+  font-size: 0.85rem;
+  padding-block: 2.25rem;
+}
+.aimee-foot-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.5rem;
+  align-items: center;
+  justify-content: space-between;
+}
+.aimee-foot a {
+  color: var(--aimee-on-blue);
+  text-decoration: none;
+  border-bottom: 1px solid var(--aimee-hairline);
+}
+.aimee-foot a:hover {
+  border-color: var(--aimee-coral);
+}
+
+/* =========================================================================
+   CENTERPIECE
+
+   Motion is ADDITIVE. The base state is fully drawn, so if the animation
+   never runs (reduced motion, an old engine, a paused tab) the drawing is
+   still complete and correct.
+   ========================================================================= */
+
+.aimee-piece {
+  position: relative;
+}
+.aimee-piece svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  border-radius: var(--aimee-radius);
+}
+
+.aimee-ridge-line {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+}
+
+.aimee-stars circle {
+  opacity: 0.85;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .aimee-ridge-line {
+    animation: aimee-trace 2.4s cubic-bezier(0.65, 0, 0.35, 1) both;
+  }
+  .aimee-stars circle {
+    animation: aimee-twinkle 4.2s ease-in-out infinite;
+  }
+}
+
+@keyframes aimee-trace {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes aimee-twinkle {
+  0%,
+  100% {
+    opacity: 0.25;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+/* =========================================================================
+   MARKS
+   ========================================================================= */
+
+.aimee-mark {
+  flex: none;
+  display: block;
+}
+
+/* The four-point sparkle Aimee uses as the dot on the "i". Reused as the
+   bullet marker. */
+.aimee-spark {
+  flex: none;
+  color: var(--aimee-coral);
+}
+.aimee-band-light .aimee-spark,
+.aimee-band-tint .aimee-spark {
+  color: var(--aimee-coral-ink);
+}
